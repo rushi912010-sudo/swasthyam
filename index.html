@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menstrual Cycle Alert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 25%, #ff74a6 50%, #ff4d94 75%, #ff1a75 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 2px solid rgba(255, 116, 166, 0.3);
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #b83265;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .heart-icon {
+            color: #ff1a75;
+            font-size: 32px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #7a2f4f;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #f4a1c0;
+            border-radius: 10px;
+            font-size: 15px;
+            background-color: #fff5f8;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            border-color: #ff74a6;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 116, 166, 0.2);
+        }
+        
+        .sound-section {
+            background-color: #fff5f8;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 2px dashed #f4a1c0;
+        }
+        
+        .sound-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .sound-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ff74a6, #ff1a75);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(255, 26, 117, 0.3);
+        }
+        
+        .sound-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 26, 117, 0.4);
+        }
+        
+        .volume-control {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #ffc2d4;
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #ff1a75;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .calculate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff74a6, #ff1a75);
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(255, 105, 135, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 135, 0.5);
+        }
+        
+        #result {
+            margin-top: 25px;
+            font-weight: bold;
+            color: #b83265;
+            font-size: 16px;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #fff5f8;
+            border-radius: 15px;
+            border-left: 4px solid #ff74a6;
+        }
+        
+        .sound-status {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #7a2f4f;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .success {
+            color: #28a745;
+        }
+        
+        .error {
+            color: #dc3545;
+        }
+
+        .heart-pulse {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #ff1a75;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #7a2f4f;
+            text-align: center;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <span class="heart-icon">❤️</span>
+           💧🌸swasthyam🔔💜
+        </h1>
+        
+        <div class="form-group">
+            <label>Last Period Start Date:</label>
+            <input type="date" id="lastPeriod">
+        </div>
+        
+        <div class="form-group">
+            <label>Cycle Length (days):</label>
+            <input type="number" id="cycleLength" value="28" min="20" max="40">
+        </div>
+        
+        <div class="sound-section">
+            <label>Heart Sound Alert:</label>
+            <div class="volume-control">
+                <span>Volume:</span>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                <span id="volumeValue">70%</span>
+            </div>
+            <div class="sound-controls">
+                <button class="sound-btn" id="testSound">
+                    <span>💖</span> Test Heart Sound
+                </button>
+            </div>
+            <div class="sound-status" id="soundStatus">
+                <span class="heart-pulse"></span>
+                System Ready - Click to test heart sound
+            </div>
+        </div>
+        
+        <button class="calculate-btn" id="calculateBtn">
+            <span>🌸</span> Calculate Next Period
+        </button>
+        
+        <div id="result">
+            Your cycle information will appear here...
+        </div>
+
+        <div class="footer-note">
+            Take care of yourself and listen to your body
+        </div>
+    </div>
+
+    <script>
+        // Initialize when DOM is loaded
+        document.addEventListener("DOMContentLoaded", () => {
+            // Load saved data
+            loadSavedData();
+            
+            // Initialize audio system
+            initializeAudioSystem();
+            
+            // Set up event listeners
+            document.getElementById('testSound').addEventListener('click', testHeartSound);
+            document.getElementById('calculateBtn').addEventListener('click', calculatePeriod);
+            document.getElementById('volumeSlider').addEventListener('input', updateVolume);
+            
+            // Check for saved calculations
+            checkSavedCalculations();
+        });
+
+        // Audio context for heart sounds
+        let audioContext = null;
+        let soundInitialized = false;
+        let volume = 0.7;
+
+        // Initialize Web Audio API for heart sounds
+        function initializeAudioSystem() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                soundInitialized = true;
+                document.getElementById("soundStatus").innerHTML = '<span class="heart-pulse"></span> HEART SOUND SYSTEM READY!';
+                document.getElementById("soundStatus").className = "sound-status success";
+            } catch (error) {
+                console.error("Web Audio API not supported:", error);
+                soundInitialized = false;
+                document.getElementById("soundStatus").innerHTML = '<span class="heart-pulse"></span> Using gentle alert system';
+                document.getElementById("soundStatus").className = "sound-status";
+            }
+        }
+
+        // Update volume from slider
+        function updateVolume() {
+            volume = document.getElementById('volumeSlider').value / 100;
+            document.getElementById('volumeValue').textContent = Math.round(volume * 100) + '%';
+        }
+
+        // Create gentle heart beat sound
+        function playHeartBeat() {
+            if (!soundInitialized || !audioContext) {
+                playFallbackHeartSound();
+                return;
+            }
+
+            try {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                // Heart beat pattern - "lub-dub" pattern
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                oscillator.frequency.linearRampToValueAtTime(150, audioContext.currentTime + 0.1);
+
+                gainNode.gain.value = volume;
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+
+            } catch (error) {
+                console.error("Error playing heart sound:", error);
+                playFallbackHeartSound();
+            }
+        }
+
+        // Fallback heart sound using HTML5 Audio
+        function playFallbackHeartSound() {
+            try {
+                // Create a simple beep (fallback)
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.value = 400;
+                
+                gainNode.gain.value = volume;
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+                
+            } catch (error) {
+                console.error("Fallback audio failed:", error);
+            }
+        }
+
+        // Test heart sound
+        function testHeartSound() {
+            document.getElementById("soundStatus").innerHTML = '<span class="heart-pulse"></span> PLAYING HEART BEAT SOUND!';
+            document.getElementById("soundStatus").className = "sound-status success";
+            
+            playHeartBeat();
+            
+            setTimeout(() => {
+                document.getElementById("soundStatus").innerHTML = '<span class="heart-pulse"></span> HEART SOUND SYSTEM READY!';
+            }, 1500);
+        }
+
+        // Load saved user data
+        function loadSavedData() {
+            const savedLastPeriod = localStorage.getItem("lastPeriodDate");
+            if (savedLastPeriod) {
+                document.getElementById("lastPeriod").value = savedLastPeriod;
+            }
+            
+            const savedCycleLength = localStorage.getItem("cycleLength");
+            if (savedCycleLength) {
+                document.getElementById("cycleLength").value = savedCycleLength;
+            }
+            
+            const savedVolume = localStorage.getItem("heartVolume");
+            if (savedVolume) {
+                document.getElementById('volumeSlider').value = savedVolume;
+                updateVolume();
+            }
+            
+            // Set default date to today if empty
+            if (!savedLastPeriod) {
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById("lastPeriod").value = today;
+            }
+        }
+
+        // Play notification sound
+        function playNotificationSound() {
+            playHeartBeat();
+        }
+
+        // Show notification with heart sound
+        function notifyUser(message) {
+            // Play heart sound
+            playNotificationSound();
+            
+            // Show visual alert with heart
+            alert("💖 " + message);
+            
+            // Vibrate if available (gentle pulse)
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+
+        // Calculate next period + fertile window
+        function calculatePeriod() {
+            const lastDateInput = document.getElementById('lastPeriod').value;
+            const cycleLength = parseInt(document.getElementById('cycleLength').value);
+
+            if (!lastDateInput || !cycleLength || cycleLength <= 0) {
+                alert("Please fill in all fields correctly.");
+                return;
+            }
+
+            // Save user preferences
+            localStorage.setItem("lastPeriodDate", lastDateInput);
+            localStorage.setItem("cycleLength", cycleLength);
+            localStorage.setItem("heartVolume", document.getElementById('volumeSlider').value);
+
+            const lastDate = new Date(lastDateInput);
+            const nextPeriod = new Date(lastDate.getTime() + cycleLength * 24 * 60 * 60 * 1000);
+            const fertileStart = new Date(nextPeriod.getTime() - 14 * 24 * 60 * 60 * 1000);
+            const fertileEnd = new Date(nextPeriod.getTime() - 9 * 24 * 60 * 60 * 1000);
+
+            document.getElementById('result').innerHTML = `
+                <strong>Next Period:</strong> ${nextPeriod.toLocaleDateString('en-US')}<br><br>
+                <strong>Fertile Window:</strong><br>
+                ${fertileStart.toLocaleDateString('en-US')} to ${fertileEnd.toLocaleDateString('en-US')}
+            `;
+
+            // Save next period date
+            localStorage.setItem("nextPeriodDate", nextPeriod.toISOString());
+            
+            // Play success sound
+            playHeartBeat();
+            
+            // Notify user
+            notifyUser(`Next period expected on ${nextPeriod.toLocaleDateString('en-US')}`);
+        }
+
+        // Check for saved calculations
+        function checkSavedCalculations() {
+            const stored = localStorage.getItem("nextPeriodDate");
+            if (stored) {
+                const nextPeriod = new Date(stored);
+                const lastDateInput = localStorage.getItem("lastPeriodDate");
+                const cycleLength = localStorage.getItem("cycleLength");
+                
+                if (lastDateInput && cycleLength) {
+                    const lastDate = new Date(lastDateInput);
+                    const fertileStart = new Date(nextPeriod.getTime() - 14 * 24 * 60 * 60 * 1000);
+                    const fertileEnd = new Date(nextPeriod.getTime() - 9 * 24 * 60 * 60 * 1000);
+
+                    document.getElementById('result').innerHTML = `
+                        <strong>Next Period:</strong> ${nextPeriod.toLocaleDateString('en-US')}<br><br>
+                        <strong>Fertile Window:</strong><br>
+                        ${fertileStart.toLocaleDateString('en-US')} to ${fertileEnd.toLocaleDateString('en-US')}
+                    `;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
